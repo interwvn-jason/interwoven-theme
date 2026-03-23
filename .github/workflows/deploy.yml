@@ -1,0 +1,26 @@
+name: Deploy to WP Engine
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy Theme
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to WP Engine
+        uses: wpengine/github-action-wpe-site-deploy@v3
+        with:
+          WPE_SSHG_KEY_PRIVATE: ${{ secrets.WPE_SSHG_KEY_PRIVATE }}
+          WPE_ENV: ${{ secrets.WPE_ENV }}
+          SRC_PATH: ""
+          REMOTE_PATH: "wp-content/themes/interwoven-theme/"
+          FLAGS: "-avrz --inplace --exclude='.*'"
+          CACHE_CLEAR: "TRUE"

@@ -5,7 +5,78 @@
  Author:       Interwoven
  Author URI:   https://interwoven.dev
  Template:     hello-elementor
- Version:      0.2.0
+ Version:      0.3.0
  License:      GPL-2.0-or-later
  Text Domain:  interwoven-theme
 */
+
+/* ── Header ───────────────────────────────────── */
+
+.iw-header {
+	background: #122a48;
+	padding: 0 24px;
+}
+
+.iw-header__inner {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 64px;
+}
+
+.iw-header__logo img {
+	max-height: 40px;
+	width: auto;
+	display: block;
+}
+
+.iw-header__site-name {
+	color: #fff;
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.iw-header__menu {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 24px;
+}
+
+.iw-header__menu li a {
+	color: rgba(255, 255, 255, 0.85);
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	transition: color 0.2s;
+}
+
+.iw-header__menu li a:hover,
+.iw-header__menu li.current-menu-item a {
+	color: #fff;
+}
+
+/* ── Footer ───────────────────────────────────── */
+
+.iw-footer {
+	background: #122a48;
+	color: rgba(255, 255, 255, 0.7);
+	padding: 32px 24px;
+	margin-top: 48px;
+}
+
+.iw-footer__inner {
+	max-width: 1200px;
+	margin: 0 auto;
+	text-align: center;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.iw-footer__inner p {
+	margin: 0 0 4px;
+}

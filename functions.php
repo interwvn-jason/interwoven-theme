@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IW_THEME_VERSION', '0.2.0' );
+define( 'IW_THEME_VERSION', '0.3.0' );
 define( 'IW_THEME_DIR', get_stylesheet_directory() );
 define( 'IW_THEME_URL', get_stylesheet_directory_uri() );
 
@@ -52,6 +52,30 @@ add_action( 'admin_head', function () {
 	</style>
 	<?php
 } );
+
+/**
+ * Register nav menus.
+ */
+add_action( 'after_setup_theme', function () {
+	register_nav_menus( [
+		'iw-header' => 'Header Navigation',
+	] );
+} );
+
+/**
+ * Fallback header menu when no menu is assigned.
+ */
+function iw_default_header_menu() {
+	?>
+	<ul class="iw-header__menu">
+		<li><a href="https://maps.org/about-maps/">About MAPS</a></li>
+		<li><a href="https://maps.org/about-maps/our-mission/">Our Work</a></li>
+		<li><a href="https://maps.org/news/">News</a></li>
+		<li><a href="https://maps.org/take-action/">Take Action</a></li>
+		<li><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">Store</a></li>
+	</ul>
+	<?php
+}
 
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style(

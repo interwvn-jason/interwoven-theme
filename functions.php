@@ -27,7 +27,7 @@ add_action( 'admin_head', function () {
 		#adminmenuwrap,
 		#adminmenu,
 		#adminmenu .wp-submenu {
-			background: #003293;
+			background: #122a48;
 		}
 		#adminmenu a {
 			color: #fff;
